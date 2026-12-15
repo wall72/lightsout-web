@@ -11,6 +11,9 @@
     const GENERATION_PRESSES = { normal: [8, 14], hard: [12, 20] };
     // Generated puzzles must end up with at least this fraction of lights on.
     const MIN_LIT_FRACTION = 0.4;
+    // Generated puzzles are re-dealt until their minimum solution (par) falls in
+    // this range, so leaderboard move counts compare skill, not the luck of the deal.
+    const PAR_RANGE = { normal: [9, 11], hard: [15, 17] };
     const MAX_MOVES = 500;
     const MAX_SECONDS = 86400;
 
@@ -80,7 +83,12 @@
             for (let i = 0; i < presses; i++) {
                 board = pressCell(board, Math.floor(order[i] / size), order[i] % size);
             }
-            if (countLit(board) >= minLit) {
+            if (countLit(board) < minLit) {
+                continue;
+            }
+            const [minPar, maxPar] = PAR_RANGE[mode];
+            const par = solve(board).length;
+            if (par >= minPar && par <= maxPar) {
                 return board;
             }
         }
@@ -263,7 +271,7 @@
     }
 
     const api = {
-        MODES, DEFAULT_MODE, LEADERBOARD_LIMIT, GENERATION_PRESSES, MIN_LIT_FRACTION,
+        MODES, DEFAULT_MODE, LEADERBOARD_LIMIT, GENERATION_PRESSES, MIN_LIT_FRACTION, PAR_RANGE,
         MAX_MOVES, MAX_SECONDS,
         isMode, boardSize, createEmptyBoard, createBoard, affectedCells, pressCell,
         countLit, isSolved, getStatus, solve, findHint,
