@@ -1,0 +1,1 @@
+{"background_color":"#141a2e","description":"Puzzle: press lights to toggle them and their neighbours, and turn every light off","display":"standalone","icons":[{"purpose":"any maskable","sizes":"any","src":"icon.svg","type":"image/svg+xml"}],"lang":"en","name":"Lights Out","scope":".","short_name":"Lights Out","start_url":".","theme_color":"#141a2e"}
