@@ -14,7 +14,7 @@ html, body {
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    background: linear-gradient(135deg, #141a2e 0%, #1d2748 100%);
+    background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
     touch-action: manipulation;
     -webkit-user-select: none;
     user-select: none;
@@ -56,7 +56,7 @@ body {
 
 .game-header h1 {
     font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive, sans-serif;
-    background: linear-gradient(135deg, #ffd54f 0%, #ffb300 55%, #ff8f00 100%);
+    background: linear-gradient(135deg, #e53935 0%, #fb8c00 35%, #43a047 65%, #1e88e5 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -75,7 +75,7 @@ body {
 }
 
 .stat-item {
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.95);
     border-radius: 10px;
     padding: 8px 15px;
     display: flex;
@@ -87,7 +87,7 @@ body {
 
 .stat-label {
     font-size: 0.75rem;
-    color: #b28704;
+    color: #1565c0;
     margin-bottom: 2px;
     font-weight: 600;
 }
@@ -95,7 +95,7 @@ body {
 .stat-value {
     font-size: 1.5rem;
     font-weight: bold;
-    color: #ffb300;
+    color: #1e88e5;
 }
 
 .board-wrapper {
@@ -110,46 +110,75 @@ body {
 
 .board {
     display: grid;
-    gap: 6px;
-    background: rgba(0, 0, 0, 0.35);
-    padding: 10px;
+    gap: 3px;
+    background: rgba(0, 0, 0, 0.1);
+    padding: 8px;
     border-radius: 15px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
     /* Square board (5x5 or 6x6; grid tracks are set inline by game.js). */
     width: min(100%, 450px, calc(100dvh - 280px));
     aspect-ratio: 1;
+    container-type: inline-size;
 }
 
 .cell {
     font-family: inherit;
     padding: 0;
-    border-radius: 12px;
+    color: inherit;
+    background: white;
+    border: 2px solid #dee2e6;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    /* Glyph size follows the board width (5 or 6 cells across). */
+    font-size: calc(100cqw / 6 * 0.42);
     cursor: pointer;
-    transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, filter 0.15s ease;
     user-select: none;
     touch-action: manipulation;
     aspect-ratio: 1;
 }
 
-.cell.lit {
-    background: radial-gradient(circle at 50% 42%, #fff8e1 0%, #ffd54f 55%, #ffb300 100%);
-    border: 2px solid #ff8f00;
-    box-shadow: 0 0 18px rgba(255, 193, 7, 0.75), inset 0 0 10px rgba(255, 248, 225, 0.9);
+.cell::after {
+    line-height: 1;
+    pointer-events: none;
 }
 
+/* Lit tile: warm yellow/orange like the series tile colors, with a filled glyph. */
+.cell.lit {
+    background: linear-gradient(135deg, #ffd54f 0%, #fb8c00 100%);
+    border-color: #e65100;
+    box-shadow: 0 0 12px rgba(255, 193, 7, 0.65), inset 0 0 8px rgba(255, 248, 225, 0.8);
+}
+
+.cell.lit::after {
+    content: "\25CF";
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+/* Unlit tile: pale series tile with a muted hollow glyph. */
 .cell.dark {
-    background: #232c4a;
-    border: 2px solid #39477a;
-    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+    background: #eceff1;
+    border-color: #cfd8dc;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.12);
+}
+
+.cell.dark::after {
+    content: "\25CB";
+    color: #b0bec5;
 }
 
 
 
 /* The lights a press would toggle (hover / keyboard focus preview). */
 .cell.highlight {
-    border-color: #fff;
-    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.9), 0 0 12px rgba(255, 255, 255, 0.45);
-    transform: scale(1.05);
+    filter: brightness(1.15);
+    border-color: #1565c0;
+    box-shadow: inset 0 0 0 2px rgba(21, 101, 192, 0.85);
+    transform: scale(1.06);
 }
 
 .mode-toggle {
@@ -164,26 +193,26 @@ body {
     font-size: 0.85rem;
     font-weight: 600;
     padding: 4px 16px;
-    border: 2px solid #ffb300;
+    border: 2px solid #1e88e5;
     border-radius: 999px;
     background: white;
-    color: #b28704;
+    color: #1565c0;
     cursor: pointer;
 }
 
 .mode-btn[aria-pressed="true"] {
-    background: #ffb300;
-    color: #141a2e;
+    background: #1e88e5;
+    color: white;
 }
 
 .cell.hint {
-    border-color: #fff;
+    border-color: #1565c0;
     animation: hintPulse 0.9s ease-in-out infinite;
 }
 
 @keyframes hintPulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 213, 79, 0.85); }
-    50% { box-shadow: 0 0 0 5px rgba(255, 213, 79, 0); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(30, 136, 229, 0.7); }
+    50% { box-shadow: 0 0 0 5px rgba(30, 136, 229, 0); }
 }
 
 
@@ -215,7 +244,7 @@ body {
 
 .leaderboard-header h1 {
     font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive, sans-serif;
-    background: linear-gradient(135deg, #ffd54f 0%, #ffb300 55%, #ff8f00 100%);
+    background: linear-gradient(135deg, #e53935 0%, #fb8c00 35%, #43a047 65%, #1e88e5 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -235,7 +264,7 @@ body {
 }
 
 .game-result h2 {
-    color: #b28704;
+    color: #1565c0;
     text-align: center;
     margin-bottom: 15px;
     font-size: 1.5rem;
@@ -251,18 +280,18 @@ body {
     display: flex;
     justify-content: space-between;
     padding: 10px 15px;
-    background: #fff8e1;
+    background: #E3F2FD;
     border-radius: 10px;
 }
 
 .result-label {
-    color: #b28704;
+    color: #1565c0;
     font-weight: 600;
 }
 
 .result-value {
     font-weight: bold;
-    color: #ffb300;
+    color: #1e88e5;
     font-size: 1.2rem;
 }
 
@@ -275,7 +304,7 @@ body {
 }
 
 .leaderboard-list h3 {
-    color: #b28704;
+    color: #1565c0;
     margin-bottom: 15px;
     text-align: center;
 }
@@ -290,7 +319,7 @@ body {
     display: flex;
     align-items: center;
     padding: 12px 15px;
-    background: #fff8e1;
+    background: #E3F2FD;
     border-radius: 10px;
     transition: transform 0.2s ease;
 }
@@ -314,7 +343,7 @@ body {
 .entry-rank {
     font-size: 1.5rem;
     font-weight: bold;
-    color: #ffb300;
+    color: #1e88e5;
     width: 40px;
     text-align: center;
 }
@@ -347,7 +376,7 @@ body {
 .entry-score {
     font-size: 1.2rem;
     font-weight: bold;
-    color: #ffb300;
+    color: #1e88e5;
     margin-right: 10px;
 }
 
@@ -365,7 +394,7 @@ body {
 }
 
 .name-form label {
-    color: #b28704;
+    color: #1565c0;
     font-weight: 600;
     text-align: center;
 }
@@ -373,12 +402,12 @@ body {
 .name-form input {
     padding: 12px 15px;
     font-size: 1rem;
-    border: 2px solid #ffca28;
+    border: 2px solid #90caf9;
     border-radius: 10px;
 }
 
 .name-form input:focus-visible {
-    outline: 3px solid #b28704;
+    outline: 3px solid #1565c0;
     outline-offset: 1px;
 }
 
@@ -424,13 +453,13 @@ body {
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, #ffb300 0%, #ff8f00 100%);
+    background: linear-gradient(135deg, #1e88e5 0%, #43a047 100%);
     color: white;
     font-size: 1.1rem;
 }
 
 .btn-secondary {
-    background: #39477a;
+    background: #5e35b1;
     color: white;
     font-size: 1.1rem;
 }
@@ -444,16 +473,7 @@ body {
     .stat-item { min-width: 60px; padding: 6px 10px; }
     .stat-label { font-size: 0.7rem; }
     .stat-value { font-size: 1.3rem; }
-    .board {
-    display: grid;
-    gap: 6px;
-    background: rgba(0, 0, 0, 0.35);
-    padding: 10px;
-    border-radius: 15px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    /* Square board (5x5 or 6x6; grid tracks are set inline by game.js). */
-    width: min(100%, 450px, calc(100dvh - 280px));
-    aspect-ratio: 1;
+    .board { gap: 3px; padding: 6px; }
 }
 
 @media (display-mode: standalone) {
@@ -516,15 +536,10 @@ body {
     }
 
     .board {
-    display: grid;
-    gap: 6px;
-    background: rgba(0, 0, 0, 0.35);
-    padding: 10px;
-    border-radius: 15px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    /* Square board (5x5 or 6x6; grid tracks are set inline by game.js). */
-    width: min(100%, 450px, calc(100dvh - 280px));
-    aspect-ratio: 1;
+        width: auto;
+        height: min(100%, 100vw);
+        aspect-ratio: 1;
+    }
 }
 
 /* Small landscape screens (phones): compact header so the board keeps its height. */
@@ -548,7 +563,7 @@ body {
 }
 
 .cell:focus-visible {
-    outline: 3px solid #ffd54f;
+    outline: 3px solid #667eea;
     outline-offset: 1px;
 }
 
@@ -588,9 +603,9 @@ body {
     overflow-wrap: anywhere;
     font-size: clamp(0.72rem, 3.4vw, 0.9rem);
     font-weight: 600;
-    color: #b28704;
+    color: #1565c0;
     background: rgba(255, 255, 255, 0.85);
-    border: 2px solid #ffb300;
+    border: 2px solid #1e88e5;
     border-radius: 10px;
     cursor: pointer;
     touch-action: manipulation;
@@ -606,7 +621,7 @@ body {
 }
 
 .btn-small:focus-visible {
-    outline: 3px solid #ffd54f;
+    outline: 3px solid #667eea;
     outline-offset: 1px;
 }
 
@@ -638,9 +653,9 @@ body {
     padding: 4px 10px;
     font-size: 0.8rem;
     font-weight: 700;
-    color: #b28704;
+    color: #1565c0;
     background: rgba(255, 255, 255, 0.85);
-    border: 2px solid #ffb300;
+    border: 2px solid #1e88e5;
     cursor: pointer;
     touch-action: manipulation;
 }
@@ -663,13 +678,13 @@ body {
 }
 
 .lang-btn[aria-pressed="true"] {
-    color: #141a2e;
-    background: #ffb300;
+    color: #fff;
+    background: #1e88e5;
 }
 
 .btn-tool:focus-visible,
 .lang-btn:focus-visible {
-    outline: 3px solid #ffd54f;
+    outline: 3px solid #667eea;
     outline-offset: 1px;
 }
 
@@ -681,7 +696,7 @@ body {
     padding: 0;
     border: none;
     border-radius: 16px;
-    background: #fffdf5;
+    background: #f5faff;
     color: #263238;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
     overflow: hidden;
@@ -704,7 +719,7 @@ body {
 
 .modal-body h2 {
     font-size: 1.3rem;
-    color: #b28704;
+    color: #1565c0;
 }
 
 .how-list {
@@ -717,7 +732,7 @@ body {
 }
 
 .how-list strong {
-    color: #b28704;
+    color: #1565c0;
 }
 
 .modal-body .btn {
